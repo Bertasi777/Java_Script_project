@@ -6,14 +6,12 @@ import "../styles/Navbar.css"
 
 function Navbar (){
     return (
-        <section className=" Nav">
-            <header>
+            <header className=" bg-[#004B9B] p-[10px] flex flex-row gap-[10px]">
                 <img className="Logo" src={logo} width="156" height="50.51"/>
+                <nav className="border-[1px] border-white"> 
+                Trem
+                </nav>
             </header>
-            <nav> 
-            
-            </nav>
-        </section>
     )
 
 }
