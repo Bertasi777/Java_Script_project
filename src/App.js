@@ -1,9 +1,10 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar       from "./components/Navbar";
+import Table        from "./components/Table";      
 import HomePage     from "./pages/HomePage";
-import Page         from"./pages/page";
-import axios        from 'axios'
-import './App.css';
+import Page         from "./pages/page";
+import axios        from "axios";
+import "./App.css";
 
 axios.defaults.baseURL = 'http://localhost:5000';
 
@@ -19,7 +20,6 @@ function App() {
                         <>
                             <Navbar/>
                             <HomePage/>
-                            
                         </>
                     }
                 />

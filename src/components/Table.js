@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 function Table() {
+	
 	const [vagoes, setVagoes] = useState([]);
 
-	useEffectEvent(() => {
-		async function bucarDados() {
+	async function buscarDados() {
 			const api = "https://gbm-api.apigbmtech.com/api/v1/fips/wagonsByDay";
 
 			const params = {
@@ -27,12 +27,14 @@ function Table() {
 			setVagoes(resposta.data);
 		}
 
+	useEffect(() => {
+		
 		buscarDados();
 	}, []);
 
   return (
-    <table className="w-[100%] font-[Saira] border-gray border-[1px]">
-      <thead>
+    <table className="w-[100%] font-[Saira] border-gray border-[1px] rounded-[8px]">
+      <thead className="border-[1px] rounded-[8px]">
         <tr className="bg-[#E3E2E2]">
             <th className="p-3 text-left border-b">Data</th>
             <th className="p-3 text-left border-b">Terminal</th>
@@ -51,17 +53,17 @@ function Table() {
 		<tbody>
 			{vagoes.map((item, index) => (
 				<tr key={index} className="border-b">
-					<td className="px-1 py-2">{item.data}</td>
-					<td className="px-1 py-2">{item.terminal}</td>
-					<td className="px-1 py-2">{item.margem}</td>
-					<td className="px-1 py-2">{item.estacao}</td>
-					<td className="px-1 py-2">{item.cidade}</td>
-					<td className="px-1 py-2">{item.ferrovia}</td>
-					<td className="px-1 py-2">{item.moega}</td>
-					<td className="px-1 py-2">{item.produto}</td>
-					<td className="px-1 py-2 text-right">{item.tipoProduto}</td>
-					<td className="px-1 py-2 text-right">{item.tipoOperacao}</td>
-					<td className="px-1 py-2">{item.realizado}</td>
+					<td className="px-1 py-2">{item?.date}</td>
+					<td className="px-1 py-2">{item?.terminal}</td>
+					<td className="px-1 py-2">{item?.shore}</td>
+					<td className="px-1 py-2">{item?.station}</td>
+					<td className="px-1 py-2">{item?.city}</td>
+					<td className="px-1 py-2">{item?.railroad}</td>
+					<td className="px-1 py-2">{item?.warehouse}</td>
+					<td className="px-1 py-2">{item?.product}</td>
+					<td className="px-1 py-2 text-right">{item?.productType}</td>
+					<td className="px-1 py-2 text-right">{item?.OperationType}</td>
+					<td className="px-1 py-2">{item?.realized}</td>
 				</tr>
 			))}
 		</tbody>
